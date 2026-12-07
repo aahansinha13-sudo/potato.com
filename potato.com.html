@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Potato.com</title>
+    <style>
+        body {
+            background-color: rgb(100, 255, 255);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            font-size: x-large;
+            margin: 0;
+        }
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: rgb(144, 238, 144);
+            font-size: 140px;
+            margin: 0;
+        }
+        .hero-subtitle {
+            color: white;
+            margin: 10px 0 0 0;
+        }
+        .shop {
+            background-color: white;
+            width: 540px;
+            max-width: 90%;
+            box-sizing: border-box;
+            margin: 20px auto;
+            padding: 25px;
+            border: 3px solid green;
+        }
+        .shop img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 15px auto;
+        }
+        footer {
+            margin: 25px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="12888336_1080_1920_30fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay">
+            <h1 class="hero-title">Potato.com</h1>
+            <p class="hero-subtitle">The best place to find FOOD!</p>
+        </div>
+    </section>
+
+    <p>
+        <a href="#shops">Food Shops</a> |
+        <a href="#order">Order Form</a>
+    </p>
+
+    <div id="shops">
+        <div class="shop">
+            <h2>Biryani &amp; Curry Kitchen</h2>
+            <img src="https://media.sailusfood.com/wp-content/uploads/2018/07/spicy-chicken-curry-recipe.jpg" alt="Spicy chicken curry recipe">
+            <p>Veg Biryani - &#8377;140</p>
+            <p>Non-Veg Biryani - &#8377;190</p>
+            <p>Butter Paneer - &#8377;170</p>
+            <p>Butter Chicken - &#8377;210</p>
+            <p>Roti - &#8377;20</p>
+        </div>
+
+        <div class="shop">
+            <h2>Burger &amp; Pizza Corner</h2>
+            <img src="https://png.pngtree.com/png-clipart/20241010/original/pngtree-pizza-burgers-and-fast-food-meals-png-image_16263047.png" alt="Burgers and pizza">
+            <p>Burgers - &#8377;99</p>
+            <p>Pizzas - &#8377;169</p>
+        </div>
+    </div>
+
+    <div id="order" class="shop">
+        <h2>Order Food</h2>
+        <form>
+            <p>
+                Address:<br>
+                <input type="text" name="Address" placeholder="Enter your address">
+            </p>
+
+            <p style="color: green;">
+                Choose Food-1:<br>
+                <select name="food1">
+                    <option value="">-- Select --</option>
+                    <option value="Veg Biryani">Veg Biryani (&#8377;140)</option>
+                    <option value="Non-Veg Biryani">Non-Veg Biryani (&#8377;190)</option>
+                    <option value="Roti">Roti (&#8377;20)</option>
+                    <option value="Butter Paneer">Butter Paneer (&#8377;170)</option>
+                    <option value="Butter Chicken">Butter Chicken (&#8377;210)</option>
+                    <option value="Burgers">Burgers (&#8377;99)</option>
+                    <option value="Pizzas">Pizzas (&#8377;169)</option>
+                </select>
+            </p>
+
+            <p>
+                Quantity (Food-1):<br>
+                <input type="number" name="quantity1" min="1" max="20" value="1">
+            </p>
+
+            <p style="color: green;">
+                Choose Food-2:<br>
+                <select name="food2">
+                    <option value="">-- None --</option>
+                    <option value="Veg Biryani">Veg Biryani (&#8377;140)</option>
+                    <option value="Non-Veg Biryani">Non-Veg Biryani (&#8377;190)</option>
+                    <option value="Roti">Roti (&#8377;20)</option>
+                    <option value="Butter Paneer">Butter Paneer (&#8377;170)</option>
+                    <option value="Butter Chicken">Butter Chicken (&#8377;210)</option>
+                    <option value="Burgers">Burgers (&#8377;99)</option>
+                    <option value="Pizzas">Pizzas (&#8377;169)</option>
+                </select>
+            </p>
+
+            <p>
+                Quantity (Food-2):<br>
+                <input type="number" name="quantity2" min="1" max="20" value="1">
+            </p>
+
+            <p>
+                City:<br>
+                <select name="city">
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Mumbai">Mumbai</option>
+                </select>
+            </p>
+
+            <p>
+                <input type="submit" value="Order" onclick="displaymessage()">
+                <input type="reset" value="Clear">
+            </p>
+        </form>
+    </div>
+
+
+
+
+<div id="sound" class="shop">
+    <h2>Background Song</h2>
+    <audio id="bgMusic" controls loop src="velariomusic-calm-piano-589688.mp3">
+        Your browser does not support audio.
+    </audio>
+</div>
+    <script>
+        function displaymessage() {
+            alert("order placed! thanks for being our coustomer!");
+        }
+    </script>
+
+    <footer>Aahan Sinha . This website is a part of aah universe</footer>
+</body>
+</html>
